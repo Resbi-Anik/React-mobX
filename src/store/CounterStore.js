@@ -1,31 +1,24 @@
-import { observable, action, computed, decorate } from "mobx";
+import { makeAutoObservable } from "mobx";
 
-class CounterStore {
-//   @observable 
-  count = null;
+export class CounterStore {
+  count = 0;
 
-//   @action 
-  increment = () => {
-    this.count = this.count + 1;
-  };
+  constructor() {
+    makeAutoObservable(this, {}, { autoBind: true });
+  }
 
-//   @action 
-  reduceValue = () => {
-    this.count = this.count - 1;
-  };
+  increment() {
+    this.count += 1;
+  }
 
-//   @computed 
+  reduceValue() {
+    this.count -= 1;
+  }
+
   get counterValue() {
     return this.count;
   }
 }
-
-decorate(CounterStore, {
-    count: observable,
-    increment: action,
-    reduceValue: action,
-    counterValue :computed
-})
 
 const store = new CounterStore();
 
